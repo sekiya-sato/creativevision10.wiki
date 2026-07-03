@@ -1,4 +1,4 @@
-作成途中。。。。。
+作成途中。。。。。2026/07/04時点で「開発環境の構築」まで
 
 # Welcome
 - [Creative Vision 10 とは](Creative-Vision-10の目的とメリット)
