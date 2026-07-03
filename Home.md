@@ -1,7 +1,7 @@
 作成途中。。。。。
 
 # Welcome
-- [Creative Vision 10 とは](壱.-目的・十のメリット)
+- [Creative Vision 10 とは](Creative-Vision-10の目的とメリット)
 
 # 🛠️ 開発環境の構築 (Getting Started)
 - [システム要件 (.NET 10 / C# 14)](前提条件)
