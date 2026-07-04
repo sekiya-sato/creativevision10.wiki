@@ -1,21 +1,65 @@
-### Velopack による配布ファイル作成
+## クライアントを配布形式にして自動更新に対応する
 
-1. `vpk` をインストールします。
+WPF クライアントを Velopack でパッケージングし、Web サーバ上に配置することで自動更新に対応します。
 
-```bash
-dotnet tool install -g vpk
+### 必要なもの
+
+- `vpk` コマンド（バージョン 1.2.0 が必要）
+  ```bat
+  dotnet tool install -g vpk --version 1.2.0
+  ```
+- 配布先 URL（例: `https://cvupdate.example.com/client/`）
+- Visual Studio / VS の開発者コマンドプロンプト
+
+### 手順
+
+1. 配布用の `FeedUrl` を環境別設定ファイルに記述します。本番環境の場合は `CvWpfclient/appsettings.Production.json` を使用します。
+
+```json
+{
+  "Update": {
+    "FeedUrl": "https://cvupdate.example.com/client/",
+    "Channel": "stable"
+  },
+  "Application": {
+    "Version": "0.7.5"
+  }
+}
 ```
 
-2. `VS2026` の開発者コマンドプロンプトから `publish-velopack.bat` を実行します。
-3. `Version` は `publish-velopack.bat` 実行時にリビジョン（パッチ番号）が `+1` されます。
-4. `major.minor` は手動で変更します。
-5. リビジョンを `0` にしたい場合は、事前に `-1` を設定しておきます。
-6. `CvWpfclient/appsettings.json` を修正します。
-7. 必要に応じて `appsettings.Production.json` などの環境別設定ファイルも修正します。
-8. `Update:FeedUrl` に、クライアント配布先の URL を設定します。
-9. Velopack で作成されたファイルと `index.html` を、すべて配布先 URL へ配置します。
-10. 必要に応じて、WSL2 上の `publish.sh` から `scp` や `ftp` を使って配布先へコピーします。
+2. リポジトリのルートディレクトリで `publish-velopack.bat` を実行します。
 
-```bash
-bash ~/bin/publish.sh
+```bat
+publish-velopack.bat
 ```
+
+3. 以下の処理が自動で行われます。
+
+   - `vpk` のバージョン確認
+   - `CvWpfclient/appsettings.json` の `Application.Version` のパッチ番号を `+1`
+   - `dotnet publish`（Release / win-x64 / self-contained）
+   - Velopack パッケージの作成
+   - `bash ~/bin/publish.sh` による配布先へのアップロード
+
+4. `CvWpfclient/Releases/` に以下が生成されます。
+
+   - `Setup.exe`
+   - バージョンごとの `.nupkg`
+   - `RELEASES`
+   - `index.html`
+
+5. 初回インストールは `Setup.exe` を実行します。次回起動時から、自動的に最新版を確認・更新します。
+
+### バージョン番号の運用
+
+- `publish-velopack.bat` は、`CvWpfclient/appsettings.json` の `Application.Version` のパッチ番号を自動的に `+1` します。
+- `major.minor` を変更したい場合は、事前に `appsettings.json` を手動で編集してください。
+- リリース履歴は `CvWpfclient/Releases/RELEASES` で管理されます。
+
+### 注意点
+
+- `vpk` のバージョンが 1.2.0 でない場合、bat はエラーで停止します。
+- 配布先 URL は、クライアントから HTTPS でアクセス可能である必要があります。
+- `appsettings.Production.json` など環境別設定ファイルで `FeedUrl` を上書きできます。
+- 転送用スクリプト `~/bin/publish.sh` は、各自の配布環境に合わせて用意してください。
+
