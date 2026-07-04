@@ -8,6 +8,8 @@
 
 アーキテクチャには 3-tier 構成を採用し、データベース層は SQLite、サーバ層は gRPC over HTTP/2、クライアント層は WPF + MVVM で構成しています。
 
+---
+
 ## 📜 沿革 (History)
 
 2000年代半ば、`CV.net` はクラサバ型の `dbMagic` から `Oracle + .NET 2.0 + Biz/Browser V4` へと開発プラットフォームを移し、3-tier 構成の最初のシステムとなりました。その後 `CV.net` は、アパレル企業を中心に延べ 200 社へ導入されるまでに成長しました。参考:  <a href="https://jglobal.jst.go.jp/detail?JGLOBAL_ID=201103030643532794" target="_blank" rel="noopener noreferrer">3階層基幹業務システム</a>
@@ -20,8 +22,8 @@
 
 - [Creative Vision 10 のメリット](Creative-Vision-10のメリット)
 
-
 ---
+
 # 🛠️ 開発環境の構築 (Getting Started)
 
 - [システム要件 (.NET 10 / C# 14)](前提条件)
