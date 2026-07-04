@@ -1,4 +1,4 @@
-# ✨ Creative Vision 10 とは
+# ✨ Creative Vision 10 とは (About Creative Vision 10)
 
 このプロジェクト **Creative Vision 10** は、アパレル企業向け販売管理ドメインを対象とした、オープンソースパッケージの開発を目的としています。
 
@@ -8,7 +8,7 @@
 
 アーキテクチャには 3-tier 構成を採用し、データベース層は SQLite、サーバ層は gRPC over HTTP/2、クライアント層は WPF + MVVM で構成しています。
 
-## 📜 沿革
+## 📜 沿革 (History)
 
 2000年代半ば、`CV.net` はクラサバ型の `dbMagic` から `Oracle + .NET 2.0 + Biz/Browser V4` へと開発プラットフォームを移し、3-tier 構成の最初のシステムとなりました。その後 `CV.net` は、アパレル企業を中心に延べ 200 社へ導入されるまでに成長しました。参考:  <a href="https://jglobal.jst.go.jp/detail?JGLOBAL_ID=201103030643532794" target="_blank" rel="noopener noreferrer">3階層基幹業務システム</a>
 
@@ -46,7 +46,7 @@
 
 ---
 
-# 🤝 コントリビューション・開発者ガイド
+# 🤝 コントリビューション・開発者ガイド (Contribution & Developer Guide)
 
 - [コードスタイル (.editorconfig / XamlStyler)](コードフォーマット)
 - [開発運用フロー (作業ログとコミットメッセージ)](開発運用フロー)
@@ -54,6 +54,6 @@
 
 ---
 
-# 📝 その他
+# 📝 その他 (Others)
 
 - [開発履歴](開発履歴)
