@@ -10,7 +10,7 @@
 
 ## 📜 沿革
 
-2000年代半ば、`CV.net` はクラサバ型の `dbMagic` から `Oracle + .NET 2.0 + Biz/Browser V4` へと開発プラットフォームを移し、3-tier 構成の最初のシステムとなりました。その後 `CV.net` は、アパレル企業を中心に延べ 200 社へ導入されるまでに成長しました。参考: [3階層基幹業務システム](https://jglobal.jst.go.jp/detail?JGLOBAL_ID=201103030643532794)
+2000年代半ば、`CV.net` はクラサバ型の `dbMagic` から `Oracle + .NET 2.0 + Biz/Browser V4` へと開発プラットフォームを移し、3-tier 構成の最初のシステムとなりました。その後 `CV.net` は、アパレル企業を中心に延べ 200 社へ導入されるまでに成長しました。参考:  <a href="https://jglobal.jst.go.jp/detail?JGLOBAL_ID=201103030643532794" target="_blank" rel="noopener noreferrer">3階層基幹業務システム</a>
 
 2020年代に入ってからは、よりオープンで使いやすいシステムへ生まれ変わるための試行錯誤が続けられました。**cvnetclient** は、クライアント部分を Biz/Browser から WPF へ置き換えたオープンソースパッケージですが、DB とアプリケーションサーバは従来と同じものを利用していました。
 
