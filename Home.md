@@ -48,14 +48,9 @@
 
 ---
 
-# 🤝 コントリビューション・開発者ガイド (Contribution & Developer Guide)
+# 🤝 コントリビューション・開発者ガイド・📝開発履歴 (Contribution & Developer Guide & Revision)
 
 - [コードスタイル (.editorconfig / XamlStyler)](コードフォーマット)
 - [開発運用フロー (作業ログとコミットメッセージ)](開発運用フロー)
 - [開発者ガイド](開発者ガイド)
-
----
-
-# 📝 その他 (Others)
-
 - [開発履歴](開発履歴)
