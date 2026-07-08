@@ -69,3 +69,5 @@
 - [OpenCode プロンプトライブラリ](wiki/OpenCode-プロンプトライブラリ)
 - [開発者ガイド](開発者ガイド)
 - [開発履歴](開発履歴)
+
+![Analytics](https://ga-beacon.appspot.com/G-QEC6RM42D5/creativevision10/home?pixel)
