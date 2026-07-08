@@ -327,10 +327,28 @@
   - **ドキュメント充実度:** ドキュメント更新頻度 50% 向上を目標
   - **開発者満足度:** 主観評価で 4/5 以上を目標
 
-  ### 2026/07/08時点の個人的雑感 (2026/5月以前はOpenCode, GitHub Copilotを使用、6月からはOpenCode,Codex、7月から追加でClaudeを使用)
+---
 
-   - OpenCode1.17.15(Oh-My-OpenAgent, OpenCode-Go Kimi-K2.6) Codex GPT-5.5高 Claude Opus-4.8 の3製品比較
-   - OpenCodeは料金とトークン使用量において他AIツールに対し圧倒的 (5h-TokenLimitはCodexやClaudeに比べ4-5倍、CodexとClaudeは同じぐらいのTokenLimit)
-   - ただしデザインなどは Codex や Claude のほうがより丁寧で洗練されてる形を提示してくれる(Claude Opus4.8がもっとも良く、Codex GPT-5.5 がその次)
-   - 最初のデザイン決定やWPFの部品作りはClaudeやCodexに任せ、決定したらOpenCodeで横展開するのが最も効率的
-   - 上記は、デザイン指定を細かくやらない場合の指針。細かく指定すればOpenCodeでも遜色なく動く
+### 2026/07/08時点の個人的雑感
+> **利用履歴:**
+> * 〜2026/05：OpenCode, GitHub Copilot
+> * 2026/06〜：OpenCode, Codex
+> * 2026/07〜：OpenCode, Codex, Claude（追加）
+
+---
+
+## 💡 3製品の比較（OpenCode 1.17.15 / Codex GPT-5.5高 / Claude Opus-4.8）
+
+| 評価項目 | OpenCode | Codex (GPT-5.5高) | Claude (Opus-4.8) |
+| :--- | :--- | :--- | :--- |
+| **コスト・トークン量** | 🥇 **圧倒的優位**<br>（5h-TokenLimitが他社の4〜5倍） | ⚠️ 制限あり（Claudeと同等） | ⚠️ 制限あり（Codexと同等） |
+| **デザイン・UIの洗練度** | ◯ 細かい指定があれば遜色なし | 🥈 丁寧で洗練されている | 🥇 **最も優れている** |
+
+---
+
+## 🛠️ おすすめの運用ベストプラクティス
+
+最初のデザイン決定やWPFの部品作りは **Claude** や **Codex** に任せ、方針が決定した後はトークン効率の良い **OpenCode** で横展開していく方法が最も効率的。
+
+> 📌 **補足**
+> 上記は「デザイン指定を細かく行わない場合」の指針です。プロンプトで細かくデザインを指定・指示できるのであれば、OpenCode単体でも十分に遜色ないクオリティで動作します。
