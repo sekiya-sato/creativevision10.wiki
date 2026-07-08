@@ -87,3 +87,5 @@ publish-velopack.bat
   3. 配布先へ release 一式を配置する
   4. クライアントの「システムアップデート」画面から更新確認を実行する
   5. 更新適用後にアプリが再起動することを確認する
+
+![Analytics](https://ga-beacon.appspot.com/G-QEC6RM42D5/creativevision10/installclient?pixel)
