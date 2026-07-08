@@ -62,6 +62,7 @@
 
 - [コードスタイル (.editorconfig / XamlStyler)](コードフォーマット)
 - [開発運用フロー (作業ログとコミットメッセージ)](開発運用フロー)
+- [OpenCode 使い分けガイド](wiki/OpenCode-使い分けガイド)
 - [OpenCode 利用ガイド](wiki/OpenCode-利用ガイド)
 - [OpenCode プロンプトライブラリ](wiki/OpenCode-プロンプトライブラリ)
 - [開発者ガイド](開発者ガイド)
