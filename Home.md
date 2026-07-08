@@ -32,6 +32,8 @@
 
 - [Creative Vision 10 のメリット](Creative-Vision-10のメリット)
 
+- [開発履歴](開発履歴)
+
 ---
 
 # 🛠️ 開発環境の構築 (Getting Started)
