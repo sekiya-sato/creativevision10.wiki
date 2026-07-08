@@ -63,3 +63,27 @@ publish-velopack.bat
 - `appsettings.Production.json` など環境別設定ファイルで `FeedUrl` を上書きできます。
 - 転送用スクリプト `~/bin/publish.sh` は、各自の配布環境に合わせて用意してください。
 
+
+## 生成物（補足）
+
+  - `publish-velopack.bat` 実行時の中間生成物:
+    - `dotnet publish` 出力: `CvWpfclient/bin/publish-velopack`
+    - `vpk pack` の release 出力: `CvWpfclient/Releases/`
+  - `packId` は `CreativeVision10` で固定
+  - アプリ版数は `CvWpfclient/appsettings.json` の `Application.Version` を正とする
+
+## 運用メモ
+
+  - `publish-velopack.bat` の先頭で `CvWpfclient/publish-velopack.version.ps1` により `Application.Version` のリビジョンを自動的に `+1` する
+  - `publish-velopack.bat` の末尾で `bash ~/bin/publish.sh` による配布先へのアップロード（scp コピー）を実行する
+  - アプリ起動時の版数と配布版数を揃えるため、版数は必ず `appsettings.json` の `Application.Version` を正として更新してから配布する
+  - 配布URLを変更した場合は、クライアント側 `appsettings.Production.json` も同時に更新する
+  - 転送用スクリプト `~/bin/publish.sh` は、各自の配布環境に合わせて用意してください
+
+## 動作確認
+
+  1. 現行版をインストールする
+  2. `Application.Version` を上げて再度 `publish-velopack.bat` を実行する
+  3. 配布先へ release 一式を配置する
+  4. クライアントの「システムアップデート」画面から更新確認を実行する
+  5. 更新適用後にアプリが再起動することを確認する
