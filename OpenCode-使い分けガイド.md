@@ -329,6 +329,7 @@
 
   ### 2026/07/08時点の雑感
 
+   - OpenCode1.17.15(Oh-My-OpenAgent, OpenCode-Go Kimi-K2.6) Codex GPT-5.5高 Claude Opus-4.8 の3製品比較
    - OpenCodeは料金とトークン使用量において他AIツールに対し圧倒的 (5h-TokenLimitはCodexやClaudeに比べ4-5倍、CodexとClaudeは同じぐらいのTokenLimit)
    - ただしデザインなどは Codex や Claude のほうがより丁寧で洗練されてる形を提示してくれる(Claude Opus4.8がもっとも良く、Codex GPT-5.5 がその次)
    - 最初のデザイン決定やWPFの部品作りはClaudeやCodexに任せ、決定したらOpenCodeで横展開するのが最も効率的
