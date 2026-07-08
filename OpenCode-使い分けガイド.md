@@ -327,7 +327,7 @@
   - **ドキュメント充実度:** ドキュメント更新頻度 50% 向上を目標
   - **開発者満足度:** 主観評価で 4/5 以上を目標
 
-  ### 2026/07/08時点の個人的雑感
+  ### 2026/07/08時点の個人的雑感 (2026/5月以前はOpenCode, GitHub Copilotを使用、6月からはOpenCode,Codex、7月から追加でClaudeを使用)
 
    - OpenCode1.17.15(Oh-My-OpenAgent, OpenCode-Go Kimi-K2.6) Codex GPT-5.5高 Claude Opus-4.8 の3製品比較
    - OpenCodeは料金とトークン使用量において他AIツールに対し圧倒的 (5h-TokenLimitはCodexやClaudeに比べ4-5倍、CodexとClaudeは同じぐらいのTokenLimit)
