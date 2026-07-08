@@ -118,3 +118,5 @@ dotnet exec CvServer.dll
 - 証明書は Let's Encrypt などで取得することを推奨します。
 - `CvServer` の Listen ポートは `appsettings.json` の `Kestrel:Endpoints` で変更できます。nginx の `grpc_pass` と一致させてください。
 - 初期データベースは初回起動時に自動作成されることがあります。詳細はログを確認してください。
+
+![Analytics](https://ga-beacon.appspot.com/G-QEC6RM42D5/creativevision10/installserver?pixel)
