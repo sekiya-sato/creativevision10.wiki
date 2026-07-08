@@ -1,4 +1,4 @@
-  # OpenCode 利用ガイド
+  # 🔧OpenCode 利用ガイド
 
   ## OpenCodeとは
 
