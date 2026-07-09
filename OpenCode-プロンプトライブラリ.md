@@ -544,4 +544,4 @@
   3. 作業完了後は必ず Build 確認を含める
   4. Read-Onlyプロジェクトの編集時は明示的に許可を記載
 
-![Analytics](https://sekiya-sato.goatcounter.com/count?p=/creativevision10/wiki/OpenCode-プロンプトライブラリ&t=creativevision10%20opencodeprompt)
+![Analytics](https://sekiya-sato.goatcounter.com/count?p=/creativevision10/wiki/OpenCode-%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA&t=creativevision10%20opencodeprompt)
