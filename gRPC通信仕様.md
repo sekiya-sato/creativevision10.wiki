@@ -121,4 +121,4 @@ var response = await client.QueryMsgAsync(new CvMsg {
 - gRPC は HTTP/2 を使用するため、リバースプロキシ（nginx など）では `http2` と `grpc_pass` の設定が必要です。
 - 大容量データを送受信する場合は、ストリーミングを検討してください。
 
-![Analytics](https://ga-beacon.appspot.com/G-QEC6RM42D5/creativevision10/grpccommunication?pixel)
+![Analytics](https://sekiya-sato.goatcounter.com/count?p=/creativevision10/wiki/gRPC通信仕様&t=creativevision10%20grpccommunication)
