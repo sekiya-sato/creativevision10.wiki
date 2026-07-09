@@ -44,4 +44,4 @@ HTTP/2 + gRPC への移行により、従来より高速で効率のよい通信
 
 たとえば、サーバインフラ費、サーバ保守費、ソフトウェア保守費、サポート保守費などを含む月額課金体系とも親和性があります。
 
-![Analytics](https://ga-beacon.appspot.com/G-QEC6RM42D5/creativevision10/merit?pixel)
+![Analytics](https://sekiya-sato.goatcounter.com/count?p=/creativevision10/wiki/Creative-Vision-10のメリット&t=creativevision10%20merit)
