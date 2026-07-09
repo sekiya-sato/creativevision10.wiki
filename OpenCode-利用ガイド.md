@@ -359,4 +359,4 @@
 
   両者を適切に使い分けて、開発効率を最大化しましょう！
 
-![Analytics](https://sekiya-sato.goatcounter.com/count?p=/creativevision10/wiki/OpenCode-利用ガイド&t=creativevision10%20opencodeguideforuse)
+![Analytics](https://sekiya-sato.goatcounter.com/count?p=/creativevision10/wiki/OpenCode-%E5%88%A9%E7%94%A8%E3%82%AC%E3%82%A4%E3%83%89&t=creativevision10%20opencodeguideforuse)
