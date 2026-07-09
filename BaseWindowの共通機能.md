@@ -141,4 +141,4 @@ private void LoadCancel() {
 - `DialogResult` の設定は、ShowDialog 以外の表示方法では例外になることがあるため、`BaseWindow` では明示的に制御していません。必要に応じて各ダイアログで実装してください。
 - ウィンドウをモーダルとして表示する場合は、`ClientLib.ShowDialog` などのヘルパーを利用するか、標準の `ShowDialog()` を使用してください。
 
-![Analytics](https://sekiya-sato.goatcounter.com/count?p=/creativevision10/wiki/BaseWindow%E3%81%AE%E5%85%B1%E9%80%9A%E6%A9%9F%E8%83%BD&t=creativevision10%20basewindow)
+![Analytics](https://sekiya-sato.goatcounter.com/count?p=%2Fcreativevision10%2Fwiki%2FBaseWindow%E3%81%AE%E5%85%B1%E9%80%9A%E6%A9%9F%E8%83%BD&t=creativevision10%20basewindow)
