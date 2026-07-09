@@ -4,7 +4,6 @@
 * 💬 **質問・相談:** 不明な点があれば、[Issueで報告](../issues/new) 。
 * 🔗 **関連リンク:** [ソースコード](../) | [Issue一覧](../issues) | [プルリクエスト](../pulls)
 
----
 <table width="100%">
   <tr>
     <td align="left">
