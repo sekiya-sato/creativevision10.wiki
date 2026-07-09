@@ -8,16 +8,6 @@
 
 アーキテクチャには 3-tier 構成を採用し、データベース層は SQLite、サーバ層は gRPC over HTTP/2、クライアント層は WPF + MVVM で構成しています。
 
-<table>
-  <tr>
-    <td><img alt="cv10-logo1" src="https://raw.githubusercontent.com/sekiya-sato/creativevision10/master/Doc/cv10logo01.png" width="120"></td>
-    <td>&nbsp;&nbsp;&nbsp;</td>
-    <td><img alt="cv10-logo2" src="https://raw.githubusercontent.com/sekiya-sato/creativevision10/master/Doc/cv10logo02.png" width="320"></td>
-    <td>&nbsp;&nbsp;&nbsp;</td>
-    <td><img alt="cv10-orange100" src="https://raw.githubusercontent.com/sekiya-sato/creativevision10/master/Doc/cv10-orange100.png" width="70"></td>
-  </tr>
-</table>
-
 ---
 
 ## 📜 沿革 (History)
