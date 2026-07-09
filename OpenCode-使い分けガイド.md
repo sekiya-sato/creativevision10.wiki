@@ -327,4 +327,4 @@
   - **ドキュメント充実度:** ドキュメント更新頻度 50% 向上を目標
   - **開発者満足度:** 主観評価で 4/5 以上を目標
 
-![Analytics](https://ga-beacon.appspot.com/G-QEC6RM42D5/creativevision10/opencodeguid?pixel)
+![Analytics](https://sekiya-sato.goatcounter.com/count?p=/creativevision10/wiki/OpenCode-使い分けガイド&t=creativevision10%20opencodeguid)
