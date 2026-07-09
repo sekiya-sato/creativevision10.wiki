@@ -88,4 +88,4 @@ publish-velopack.bat
   4. クライアントの「システムアップデート」画面から更新確認を実行する
   5. 更新適用後にアプリが再起動することを確認する
 
-![Analytics](https://sekiya-sato.goatcounter.com/count?p=/creativevision10/wiki/CvWpfclient-ビルド・配布&t=creativevision10%20installclient)
+![Analytics](https://sekiya-sato.goatcounter.com/count?p=/creativevision10/wiki/CvWpfclient-%E3%83%93%E3%83%AB%E3%83%89%E3%83%BB%E9%85%8D%E5%B8%83&t=creativevision10%20installclient)
