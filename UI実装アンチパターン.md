@@ -256,4 +256,5 @@ private async Task SaveAsync() {
 - サーバ通信前にクライアント側で検証することで、無駄な通信を減らし、ユーザーへのフィードバックを高速化できます。
 - 共通の検証ロジックは `CvAsset` などに切り出して再利用してください。
 
-![Analytics](https://sekiya-sato.goatcounter.com/count?p=/creativevision10/wiki/UI実装アンチパターン&t=creativevision10%20uipattern)
+![Analytics](https://sekiya-sato.goatcounter.com/count?p=/creativevision10/wiki/UI%E5%AE%9F%E8%A3%85%E3%82%A2%E3%83%B3%E3%83%81%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3&t=creativevision10%20uipattern)
+https://github.com/sekiya-sato/creativevision10/wiki/
