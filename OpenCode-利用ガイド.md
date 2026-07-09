@@ -359,4 +359,4 @@
 
   両者を適切に使い分けて、開発効率を最大化しましょう！
 
-![Analytics](https://ga-beacon.appspot.com/G-QEC6RM42D5/creativevision10/opencodeguideforuse?pixel)
+![Analytics](https://sekiya-sato.goatcounter.com/count?p=/creativevision10/wiki/OpenCode-利用ガイド&t=creativevision10%20opencodeguideforuse)
