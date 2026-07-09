@@ -119,4 +119,4 @@ dotnet exec CvServer.dll
 - `CvServer` の Listen ポートは `appsettings.json` の `Kestrel:Endpoints` で変更できます。nginx の `grpc_pass` と一致させてください。
 - 初期データベースは初回起動時に自動作成されることがあります。詳細はログを確認してください。
 
-![Analytics](https://sekiya-sato.goatcounter.com/count?p=/creativevision10/wiki/CvServer-インストール&t=creativevision10%20installserver)
+![Analytics](https://sekiya-sato.goatcounter.com/count?p=/creativevision10/wiki/CvServer-%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB&t=creativevision10%20installserver)
