@@ -60,4 +60,6 @@
 - [開発者ガイド](開発者ガイド)
 - [開発履歴](開発履歴)
 
+<img src="https://komarev.com/ghpvc/?username=sekiya-sato-cv10-wikitop&style=for-the-badge&color=blue" alt="Profile views" />
+
 ![Analytics](https://sekiya-sato.goatcounter.com/count?p=%2Fcreativevision10%2Fwiki%2F&t=creativevision10%20Wiki)
