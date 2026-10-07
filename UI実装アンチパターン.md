@@ -1,5 +1,7 @@
 # UI 実装アンチパターン
 
+確認日: **2026-10-07**。参照元: cv10 HEAD **3f5cb55a**。
+
 `CvWpfclient` で業務画面を実装する際に陥りやすいパターンと、推奨される代替策をまとめます。
 
 ## 1. 色やマージンを直接指定する
@@ -254,7 +256,7 @@ private async Task SaveAsync() {
 ### 理由
 
 - サーバ通信前にクライアント側で検証することで、無駄な通信を減らし、ユーザーへのフィードバックを高速化できます。
-- 共通の検証ロジックは `CvAsset` などに切り出して再利用してください。
+- 業務制約はサーバでも検査し、単件・一括・削除・部分更新などの汎用保存経路から迂回できないようにします。
+- 店舗・倉庫・検索種別などの条件変更時は旧結果を無効化し、再検索前に旧対象を更新できないようにします。
 
 ![Analytics](https://sekiya-sato.goatcounter.com/count?p=/creativevision10/wiki/UI%E5%AE%9F%E8%A3%85%E3%82%A2%E3%83%B3%E3%83%81%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3&t=creativevision10%20uipattern)
-https://github.com/sekiya-sato/creativevision10/wiki/

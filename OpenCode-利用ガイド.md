@@ -1,3 +1,5 @@
+> 作業規約の同期: **2026-10-07 / cv10 HEAD 3f5cb55a**。ツール比較・モデル名は元記事作成時点の参考情報です。実作業では現行AGENTS.mdと [開発運用フロー](開発運用フロー) を優先してください。
+
   # 🔧OpenCode 利用ガイド
 
   ## OpenCodeとは
@@ -150,7 +152,7 @@
 
   **明確な制約を指定：**
   ```
-  CvBase プロジェクトは Read-Only なので編集せず、
+  今回の作業範囲ではCvBaseを編集せず、
   CvDomainLogic 側に新しいロジックを追加してください。
   ```
 
@@ -174,7 +176,7 @@
 
   **禁止事項を無視：**
   ```
-  CodeShare プロジェクトに新しいメソッドを追加して  # Read-Onlyプロジェクト！
+  CodeShare プロジェクトに新しいメソッドを追加して  # 契約互換性・影響範囲が不明確
   ```
 
   ---
@@ -197,49 +199,15 @@
 
   ---
 
-  ### Q2: OpenCodeが作業履歴を記録しない場合は？
+  ### Q2: 作業ログの記録は必要ですか？
 
-  **A:** OpenCodeは通常、作業完了時に自動的に `Doc/aicoding_log.md` へ記録します。
-  記録されない場合は、以下を確認してください：
-
-  - `AGENTS.md` の "After-Completion" セクションが正しく記載されているか
-  - OpenCodeが最後まで正常に完了したか（エラー中断していないか）
-
-  手動で記録する場合は、以下のフォーマットを使用してください：
-
-  ```markdown
-  ## [2026-03-19] 10:30 作業タイトル
-  ### Agent
-  - [claude-sonnet-4.5 : GitHub-Copilot]
-  ### Editor
-  - [OpenCode]
-  ### 目的
-  - ユーザーからの要望：[内容]
-  ### 実施内容
-  - [ファイルパス]: [変更内容]
-  ### 技術決定 Why
-  - [理由]
-  ### 確認
-  - Build OK
-  ```
+  **A:** 現行AGENTS.mdではDoc/aicoding_log.mdを作成・追記しません。完了報告に変更内容・検証結果・未実施事項をまとめ、commitは利用者の明示依頼時だけ実行します。
 
   ---
 
-  ### Q3: Read-Onlyプロジェクトを編集したい場合は？
+  ### Q3: 共通層を編集する場合は？
 
-  **A:** 以下のプロジェクトは原則として編集禁止です：
-
-  - `CodeShare`
-  - `CvAsset`
-  - `CvBase`
-  - `CvBaseMariadb` / `CvBaseOracle` / `CvBaseSqlite`
-
-  どうしても編集が必要な場合は、プロンプトで **明示的に許可を指定** してください：
-
-  ```
-  [重要] CodeShare プロジェクトの編集を許可します。
-  ICoreService インターフェースに新しいメソッドを追加してください。
-  ```
+  **A:** 現行AGENTS.mdにはCodeShare / CvAsset / CvBase / DB実装の一律編集禁止はありません。依頼範囲と依存方向を守り、契約・DB・業務結果を変える場合は互換性と影響を確認します。仕様判断や不可逆変更は事前に判断を求めます。
 
   ---
 
@@ -338,7 +306,7 @@
   - **GitHub Copilot設定:** `.github/copilot-instructions.md`
   - **AI使い分けガイド:** `Doc/ai_tool_selection_guide.md`
   - **プロンプトライブラリ:** [OpenCode プロンプトライブラリ](https://github.com/sekiya-sato/creativevision10/wiki/OpenCode-プロンプトライブラリ)
-  - **作業履歴:** `Doc/aicoding_log.md`
+  - **作業規約:** 現行AGENTS.mdと [開発運用フロー](開発運用フロー)
 
   ---
 

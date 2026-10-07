@@ -1,5 +1,7 @@
 # gRPC 通信仕様
 
+確認日: **2026-10-07**。参照元: cv10 HEAD **3f5cb55a**。
+
 `Creative Vision 10` では、サーバ (`CvServer`) とクライアント (`CvWpfclient`) 間の通信に gRPC over HTTP/2 を使用しています。protobuf-net.Grpc を使い、**コードファースト**でコントラクトを定義しています。
 
 ## コントラクトの場所
@@ -8,7 +10,11 @@
 
 | ファイル | 内容 |
 |---|---|
-| `CodeShare/ICoreService.cs` | `CvMsg`、`StreamMsg`、`CvFlag`、サービスインターフェース |
+| CodeShare/ICoreService.cs | CvMsg、StreamMsg、CvFlag、CvMsgErrorCode、ICoreService |
+| CodeShare/ILogin.cs | ログイン・トークン関連契約 |
+| CodeShare/ISchedulerService.cs | 自動実行の管理契約 |
+| CodeShare/IWeather.cs / IPostalAddress.cs | 天気・住所検索の契約 |
+| CodeShare/PrintOperation.cs | PDF印刷要求・結果 |
 
 ## なぜコードファーストか
 
@@ -61,11 +67,11 @@ gRPC では型を厳密に定義する必要がありますが、業務画面が
 var msg = new CvMsg {
     Flag = CvFlag.Msg201_Op_Execute,
     DataType = typeof(FooDto),
-    DataMsg = JsonConvert.SerializeObject(dto)
+    DataMsg = Common.SerializeObject(dto)
 };
 
 // 受信例
-var dto = JsonConvert.DeserializeObject(DataMsg, msg.DataType);
+var receivedDto = Common.DeserializeObject(msg.DataMsg, msg.DataType);
 ```
 
 ## ストリーミングメッセージ `StreamMsg`
@@ -100,7 +106,7 @@ public sealed record class StreamMsg {
 | `Msg201_Op_Execute` | DB データの更新・削除・挿入 |
 | `Msg300_Op_OutData` | データ出力（DataType により処理分岐） |
 
-実際の定義は `CodeShare/ICoreService.cs` を参照してください。
+名前の数字とenum値は一致するとは限りません（Msg201_Op_Execute=111、Msg300_Op_OutData=121）。既存の値とDataMemberのOrderを変更・再利用せず、実際の定義を参照してください。
 
 ## クライアントからの呼び出し
 
@@ -111,13 +117,23 @@ var client = AppGlobal.GetGrpcService<ICoreService>();
 var response = await client.QueryMsgAsync(new CvMsg {
     Flag = CvFlag.Msg101_Op_Query,
     DataType = typeof(MyQueryParam),
-    DataMsg = JsonConvert.SerializeObject(param)
+    DataMsg = Common.SerializeObject(param)
 });
 ```
 
+## 公開メソッドと認証
+
+ICoreServiceは次の3経路を持ちます。PrintPdfAsyncの送受信型はPrintOperationです。
+
+- `Task<CvMsg> QueryMsgAsync(CvMsg request, CallContext context = default)`
+- `IAsyncEnumerable<StreamMsg> QueryMsgStreamAsync(CvMsg request, CallContext context = default)`
+- `IAsyncEnumerable<PrintOperation> PrintPdfAsync(PrintOperation request, CallContext context = default)`
+
+通常の業務通信はAuthorizeで保護され、LoginServiceのログイン入口はAllowAnonymousです。UAT用の認証切替・復元手順は [開発運用フロー](開発運用フロー) を参照してください。JWT認証とメニュー／業務権限の全面適用は別です。
+
 ## 注意点
 
-- `DataMsg` は JSON 文字列として扱われます。シリアライズ設定はサーバ・クライアントで共通化してください。
+- DataMsgはJSON文字列です。`CvAsset.Common.SerializeObject / DeserializeObject` はNullValueHandling.Ignore / DefaultValueHandling.Ignoreを使用するため、0・falseとプロパティ初期値が異なるDTOでは往復結果を確認してください。
 - gRPC は HTTP/2 を使用するため、リバースプロキシ（nginx など）では `http2` と `grpc_pass` の設定が必要です。
 - 大容量データを送受信する場合は、ストリーミングを検討してください。
 

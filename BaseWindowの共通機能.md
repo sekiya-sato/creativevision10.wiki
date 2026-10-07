@@ -1,6 +1,8 @@
 # BaseWindow の共通機能
 
-`CvWpfclient` のすべてのウィンドウは、`CvWpfclient.Helpers.BaseWindow` を継承して実装します。`BaseWindow` は `System.Windows.Window` を拡張し、業務画面で共通して必要となる処理を自動化します。
+確認日: **2026-10-07**。参照元: cv10 HEAD **3f5cb55a** のCvWpfclient/Helpers/Windows/BaseWindow.csとHelpers/ViewModels/BaseViewModel.cs。
+
+`CvWpfclient` の業務ウィンドウは原則、`CvWpfclient.Helpers.BaseWindow` を継承して実装します。`BaseWindow` は `System.Windows.Window` を拡張し、業務画面で共通して必要となる処理を自動化します。
 
 ## 継承方法
 
@@ -11,6 +13,7 @@ XAML では `helpers:BaseWindow` をルート要素として使用します。
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:helpers="clr-namespace:CvWpfclient.Helpers"
+    xmlns:vm="clr-namespace:CvWpfclient.ViewModels._01Master"
     Title="{Binding Title}"
     Width="1280" Height="920"
     WindowStartupLocation="CenterScreen">
@@ -49,7 +52,7 @@ public partial class MasterShohinMenteView : BaseWindow {
 
 ### 2. 初期化コマンドの自動実行
 
-ウィンドウが表示されたタイミングで、`DataContext` に `InitCommand` という名前の `ICommand` プロパティがあれば自動実行します。
+OnContentRenderedで、`DataContext` に `InitCommand` という名前の `ICommand` プロパティがあれば自動実行します。
 
 ```csharp
 [RelayCommand]
@@ -58,15 +61,16 @@ private async Task InitAsync() {
 }
 ```
 
-これにより、XAML 側で `Loaded` イベントを個別に設定する必要が減ります。
+IViewModelLifecycleを実装している場合はそのメソッドを優先し、他のDataContextではコマンド名で取得します。Loaded / ContentRenderedでInitCommandを重ねて実行しないでください。
 
 ### 3. ESC キーによる終了
 
 `Escape` キーが押されると、以下の処理が行われます。
 
-1. 実行中の非同期コマンド（`IAsyncRelayCommand.IsRunning == true`）があれば確認ダイアログを表示。
-2. `DataContext` に `ExitCommand` プロパティがあれば実行。
-3. `ExitCommand` がない、または実行できない場合はウィンドウを閉じる。
+1. ITranInputTabの詳細タブ（SelectedTabIndex=1）なら一覧タブへ戻り、終了処理を止めます。
+2. 実行中の非同期コマンド（`IAsyncRelayCommand.IsRunning == true`）があれば確認ダイアログを表示。
+3. `DataContext` に `ExitCommand` プロパティがあれば実行。
+4. `ExitCommand` がない、または実行できない場合はウィンドウを閉じる。
 
 派生クラスで `OnPreviewKeyDown` を override する場合は、必ず `base.OnPreviewKeyDown(e);` を呼び出してください。そうしないと ESC 処理が無効になります。
 
@@ -81,6 +85,7 @@ protected override void OnPreviewKeyDown(KeyEventArgs e) {
 
 `OnContentRendered` で、ウィンドウがモニターの作業領域からはみ出さないように自動調整します。
 
+- 既定の最小サイズは640×480（元の画面寸法が小さければその寸法）。Normal状態では最寄りモニターの作業領域とDPIを使って補正します。
 - ウィンドウが画面外に出ていれば、画面内に移動。
 - ウィンドウサイズが作業領域より大きければ、作業領域に収まるように縮小。
 
@@ -88,7 +93,7 @@ protected override void OnPreviewKeyDown(KeyEventArgs e) {
 
 ### 5. 非同期コマンドのキャンセル
 
-ウィンドウが閉じられる (`OnClosing`) とき、`DataContext` に `*CancelCommand` という名前のコマンドがあれば自動実行します。
+OnClosingではIViewModelLifecycle.CancelRunningCommands()を優先します。それ以外の場合、`DataContext` に `*CancelCommand` という名前のコマンドがあれば自動実行します。
 
 ```csharp
 [RelayCommand]

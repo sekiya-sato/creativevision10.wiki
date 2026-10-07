@@ -1,12 +1,14 @@
 ## クライアントを配布形式にして自動更新に対応する
 
+確認日: **2026-10-07**。参照元: cv10 HEAD **3f5cb55a** の publish-velopack.bat と CvWpfclient/Services/UpdateService.cs。
+
 WPF クライアントを Velopack でパッケージングし、Web サーバ上に配置することで自動更新に対応します。
 
 ### 必要なもの
 
-- `vpk` コマンド（バージョン 1.2.0 が必要）
+- `vpk` コマンド（バージョン 1.2.161 が必要）
   ```bat
-  dotnet tool install -g vpk --version 1.2.0
+  dotnet tool install -g vpk --version 1.2.161
   ```
 - 配布先 URL（例: `https://cvupdate.example.com/client/`）
 - Visual Studio / VS の開発者コマンドプロンプト
@@ -22,7 +24,7 @@ WPF クライアントを Velopack でパッケージングし、Web サーバ�
     "Channel": "stable"
   },
   "Application": {
-    "Version": "0.7.5"
+    "Version": "0.8.24"
   }
 }
 ```
@@ -37,28 +39,29 @@ publish-velopack.bat
 
    - `vpk` のバージョン確認
    - `CvWpfclient/appsettings.json` の `Application.Version` のパッチ番号を `+1`
-   - `dotnet publish`（Release / win-x64 / self-contained）
+   - CvServer/appsettings.json の ServerVersion を同じ版数に同期
+   - dotnet publish（Release / win-x64 / self-contained）
    - Velopack パッケージの作成
    - `bash ~/bin/publish.sh` による配布先へのアップロード
 
 4. `CvWpfclient/Releases/` に以下が生成されます。
 
-   - `Setup.exe`
+   - CreativeVision10-win-Setup.exe（インストーラ）
    - バージョンごとの `.nupkg`
-   - `RELEASES`
-   - `index.html`
+   - releases.win.json / assets.win.json / RELEASESなどのフィード
+   - CreativeVision10-win-Portable.zipなどの生成物（実際の出力を確認）
 
-5. 初回インストールは `Setup.exe` を実行します。次回起動時から、自動的に最新版を確認・更新します。
+5. 初回インストールは生成されたSetup.exeを実行します。起動時に更新を確認し、利用者が承諾するとダウンロード・適用・再起動します。システムアップデート画面からも確認できます。
 
 ### バージョン番号の運用
 
 - `publish-velopack.bat` は、`CvWpfclient/appsettings.json` の `Application.Version` のパッチ番号を自動的に `+1` します。
 - `major.minor` を変更したい場合は、事前に `appsettings.json` を手動で編集してください。
-- リリース履歴は `CvWpfclient/Releases/RELEASES` で管理されます。
+- 生成した `CvWpfclient/Releases/` 一式をFeedUrlへ配置します。
 
 ### 注意点
 
-- `vpk` のバージョンが 1.2.0 でない場合、bat はエラーで停止します。
+- `vpk` のバージョンが 1.2.161 でない場合、bat はエラーで停止します。
 - 配布先 URL は、クライアントから HTTPS でアクセス可能である必要があります。
 - `appsettings.Production.json` など環境別設定ファイルで `FeedUrl` を上書きできます。
 - 転送用スクリプト `~/bin/publish.sh` は、各自の配布環境に合わせて用意してください。
@@ -79,6 +82,8 @@ publish-velopack.bat
   - アプリ起動時の版数と配布版数を揃えるため、版数は必ず `appsettings.json` の `Application.Version` を正として更新してから配布する
   - 配布URLを変更した場合は、クライアント側 `appsettings.Production.json` も同時に更新する
   - 転送用スクリプト `~/bin/publish.sh` は、各自の配布環境に合わせて用意してください
+
+UpdateServiceは現在FeedUrlを参照します。設定例のChannelはコードで明示的に読み取っていません。フィードとパッケージは同じ出力一式で公開してください。
 
 ## 動作確認
 
