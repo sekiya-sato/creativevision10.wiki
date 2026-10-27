@@ -1,6 +1,6 @@
 # gRPC 通信仕様
 
-確認日: **2026-10-07**。参照元: cv10 HEAD **3f5cb55a**。
+確認日: **2026-10-27**。参照元: cv10 HEAD **53573086**。
 
 `Creative Vision 10` では、サーバ (`CvServer`) とクライアント (`CvWpfclient`) 間の通信に gRPC over HTTP/2 を使用しています。protobuf-net.Grpc を使い、**コードファースト**でコントラクトを定義しています。
 
@@ -104,6 +104,9 @@ public sealed record class StreamMsg {
 | `Msg003_GetEnv` | サーバの環境情報を取得 |
 | `Msg101_Op_Query` | DB データの取得 |
 | `Msg201_Op_Execute` | DB データの更新・削除・挿入 |
+| `Msg091_AiQueryChat` | AI照会の会話・SQL生成 |
+| `Msg092_AiQueryValidate` | AI照会SQLの検査 |
+| `Msg093_OperationLog` | メニュー利用等の操作履歴 |
 | `Msg300_Op_OutData` | データ出力（DataType により処理分岐） |
 
 名前の数字とenum値は一致するとは限りません（Msg201_Op_Execute=111、Msg300_Op_OutData=121）。既存の値とDataMemberのOrderを変更・再利用せず、実際の定義を参照してください。
@@ -129,7 +132,7 @@ ICoreServiceは次の3経路を持ちます。PrintPdfAsyncの送受信型はPri
 - `IAsyncEnumerable<StreamMsg> QueryMsgStreamAsync(CvMsg request, CallContext context = default)`
 - `IAsyncEnumerable<PrintOperation> PrintPdfAsync(PrintOperation request, CallContext context = default)`
 
-通常の業務通信はAuthorizeで保護され、LoginServiceのログイン入口はAllowAnonymousです。UAT用の認証切替・復元手順は [開発運用フロー](開発運用フロー) を参照してください。JWT認証とメニュー／業務権限の全面適用は別です。
+通常の業務通信はAuthorizeで保護され、LoginServiceのログイン入口はAllowAnonymousです。UAT用の認証切替・復元手順は [開発運用フロー](開発運用フロー) を参照してください。0.9.1では権限プロファイルによるメニューの表示・起動制御をクライアントで行います。これはサーバ側の認可境界とは別で、Edit・Role・Scopeの全面適用を意味しません。
 
 ## 注意点
 

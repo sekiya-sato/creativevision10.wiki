@@ -1,6 +1,6 @@
 # BaseWindow の共通機能
 
-確認日: **2026-10-07**。参照元: cv10 HEAD **3f5cb55a** のCvWpfclient/Helpers/Windows/BaseWindow.csとHelpers/ViewModels/BaseViewModel.cs。
+確認日: **2026-10-27**。参照元: cv10 HEAD **53573086** のCvWpfclient/Helpers/Windows/BaseWindow.csとHelpers/ViewModels/BaseViewModel.cs。
 
 `CvWpfclient` の業務ウィンドウは原則、`CvWpfclient.Helpers.BaseWindow` を継承して実装します。`BaseWindow` は `System.Windows.Window` を拡張し、業務画面で共通して必要となる処理を自動化します。
 

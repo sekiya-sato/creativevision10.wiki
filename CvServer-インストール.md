@@ -1,20 +1,20 @@
 # CvServer インストール
 
-Ubuntu 24.04 LTS + nginxでCvServerを運用する配置例です。確認日: **2026-10-07**、参照元: cv10 HEAD **3f5cb55a**。今回Linuxへの配置・起動は再検証していません。
+0.9.1のLinux x64配布物をUbuntu 24.04 LTS + nginxで配置する例です。確認日: **2026-10-27**、参照元: cv10 HEAD **53573086**。製品は一通りのテスト完了済みです。以下のドメイン・配置先は導入環境に合わせて変更してください。
 
 ## 前提
 
-- .NET 10 SDK または ASP.NET Core 10 ランタイムがインストール済み
+- Linux x64（glibc系）。公開用ZIPには.NET 10ランタイムを同梱。OS側のネイティブ依存ライブラリは別途必要
 - サーバのバイナリが `/var/cvserver` などに配置済み
 - ドメイン `cvserver.example.com` を取得済み（任意）
 
 ## 1. ビルド・設定・バイナリの配置
 
-リポジトリでdotnet publish CvServer/CvServer.csproj -c Release -o publish/serverを実行し、生成物を配置します。PrintStreamを使わない構成では [前提条件](前提条件) のPrintEnableとPrintServer:UsePrintを確認します。
+`CvServer-0.9.1-linux-x64.zip` を専用フォルダへ展開し、`CvServer` に実行権限を付けて配置します。公開用ZIPは単一実行ファイル・印刷無効です。設定・初期ログインは [0.9.1リリース情報](リリース情報-0.9.1) を参照してください。
 
 - appsettings.Production.jsonなどでDatabase:Providerと対応するConnectionStringsを設定します。
 - Kestrel:EndpointsはHTTP/2の http://127.0.0.1:5002 とし、以下のnginx設定と揃えます。
-- WebAuthJwtの署名キー・発行者・対象を運用用に設定します。
+- 同梱JWT鍵は空です。32バイト以上の独自の乱数鍵をWebAuthJwt__SecretKeyまたは非公開のappsettings.Production.jsonへ設定し、発行者・対象も確認します。
 - 帳票を使用する場合はprintformとPrintServerの各パス・ライセンスを確認し、DB・出力先をサービスユーザーが更新できるようにします。
 - 初回起動でDB初期化・既存DBのmigrationが行われるため、既存DBは事前にバックアップします。
 
@@ -24,6 +24,7 @@ Ubuntu 24.04 LTS + nginxでCvServerを運用する配置例です。確認日: *
 sudo useradd -r -s /bin/false cvserver
 sudo mkdir -p /var/cvserver
 sudo cp -r /path/to/publish/* /var/cvserver/
+sudo chmod +x /var/cvserver/CvServer
 sudo chown -R cvserver:cvserver /var/cvserver
 ```
 
@@ -80,10 +81,11 @@ After=network.target
 
 [Service]
 WorkingDirectory=/var/cvserver
-ExecStart=/usr/bin/dotnet exec CvServer.dll
+ExecStart=/var/cvserver/CvServer
 Restart=always
 RestartSec=10
 User=cvserver
+Environment=DOTNET_ENVIRONMENT=Production
 Environment=ASPNETCORE_ENVIRONMENT=Production
 
 [Install]
@@ -121,8 +123,10 @@ curl --http2-prior-knowledge -v http://127.0.0.1:5002
 ```bash
 tmux new -s cvserver
 cd /var/cvserver
-dotnet exec CvServer.dll
+./CvServer
 ```
+
+ソースからframework-dependentでpublishした構成では、ASP.NET Core 10ランタイムを別途用意し、ExecStartを `/usr/bin/dotnet /var/cvserver/CvServer.dll` に変更します。Windows ZIPは展開先で `CvServer.exe` を起動します。
 
 ## 注意点
 

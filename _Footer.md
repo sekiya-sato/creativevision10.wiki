@@ -7,7 +7,7 @@
 <table width="100%">
   <tr>
     <td align="left">
-      <small>🛡️ ライセンス: <a href="https://github.com/sekiya-sato/creativevision10/blob/3f5cb55a/LICENSE">MIT License</a></small>
+      <small>🛡️ ライセンス: <a href="https://github.com/sekiya-sato/creativevision10/blob/53573086/LICENSE">MIT License</a></small>
     </td>
     <td align="right">
       <small><a href="#top">⬆️ ページ最上部へ</a></small>
