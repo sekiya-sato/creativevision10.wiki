@@ -1,60 +1,34 @@
 # CvWpfclient ビルド・配布
 
-確認日: **2026-10-27**。製品基準: **0.9.1**。参照元: cv10 HEAD **`53573086`** の配布スクリプトと `CvWpfclient/Services/UpdateService.cs`。
+確認日 **2026-12-17**。このページの作成・公開手順は cv10 のコミット **`6c087b79`** に対応します。公開タグ `v0.9.3` の後に製品版数を `versions` へ統一しました。公開Portableの入手・導入は [0.9.3 リリース情報](リリース情報-0.9.3) と [導入・運用情報](導入・運用情報) を参照してください。
 
-## 0.9.1を利用する
+## 製品版数
 
-公開用クライアントは `CreativeVision10-0.9.1-win-x64-Portable.zip` です。全体を展開して直下の `CreativeVision10.exe` を起動します。.NET 10ランタイム同梱・単一実行ファイル構成で、印刷は無効です。
+- リポジトリ直下の `versions` に `X.Y.Z` を1行で記載します。HEADの値は `0.9.3` です。版数変更はビルド・タグ作成より先に行います。
+- `CvVersion.props` が Debug／Release の `CvServer` と `CreativeVision10` の `FileVersion` と `InformationalVersion` を設定します。`Version` と `AssemblyVersion` は既定のままです。
+- サーバZIPは `versions` を同梱し、サーバは起動時に読み込みます。WPFクライアントの更新処理はアセンブリの `InformationalVersion` を参照します。旧設定の `ServerVersion` と `Application.Version` は廃止されました。
 
-通常起動では `%LOCALAPPDATA%/CreativeVision10/clientsettings.json` が優先されます。ログイン前に環境設定（F10）で接続先を指定し、保存して再起動してください。同じPCの公開用サーバなら `http://localhost:5002` です。同梱設定だけを変更しても、初回の実装上の初期値 `https://localhost:5012` や保存済み設定が優先される点に注意してください。
+## ローカルで配布物を作成する
 
-0.9.1の公開用ZIPは自動更新フィード未設定です。更新は新しいZIPを別フォルダへ展開して切り替えます。詳しくは [0.9.1リリース情報](リリース情報-0.9.1) を参照してください。
-
-## 配布物を作成する
-
-Windows上で.NET 10 SDKとビルド環境を用意します。Velopack CLIは **1.2.161** を使用します。
+Windowsに .NET 10 SDK、ソリューションのビルド環境、Windows PowerShell 5.1以上、Git、Velopack CLI 1.2.161を用意します。
 
 ```bat
 dotnet tool install -g vpk --version 1.2.161
+publish-release.bat
 ```
 
-リポジトリルートで版数を明示します。
+リポジトリルートから実行すると、`versions` の値でサーバ2種、Windows x64 Portableクライアント、`SHA256SUMS.txt` を `Releases/<版>/` に作成します。版数を明示する場合も `versions` と一致が必要です。クライアントだけを生成する場合は同版のサーバZIPを先に作成し、`publish-velopack.bat <版> --local` を使います。
 
-```bat
-publish-release.bat 0.9.1
-```
+公開用は.NET 10ランタイム同梱の単一実行ファイル構成です。Portable用のランチャーなどもZIPに同梱されます。PrintStreamなしのため、印刷データは確認用の一覧PDFになります。開発設定・運用DB・認証情報を含めず、公開版の更新はPortable ZIPの入れ替えで行います。
 
-サーバのWindows／Linux x64 ZIP、クライアントPortable ZIP、`SHA256SUMS.txt` を `Releases/0.9.1/` へ作成します。ソース設定の0.9.2は変更せず、出力設定とFileVersion／InformationalVersionを0.9.1に揃えます。AssemblyVersionは変更しません。
+## GitHub Actions で公開する
 
-- サーバ生成後、公開用クライアント設定の版数・接続URLをサーバと整合させます。
-- ランタイム・ネイティブDLLを単一実行ファイルへ統合し、トリミングと印刷を無効にします。
-- 開発設定・運用DB・認証情報等を除外し、公開用JWT鍵は空にします。配布先で鍵を設定してください。
-- 公開用クライアントはPortableのみで、インストーラ・更新フィードは公開対象に含めません。
-- 同名の既存成果物がある場合は停止します。GitHubへのタグ作成・アップロード・公開は人間が行います。
+現行の `.github/workflows/release.yml` は新規タグ `vX.Y.Z` の push で動き、タグとタグ対象コミットの `versions` の一致を検査します。Windowsランナーで3つのZIPを作成・検査し、ZIPとチェックサムを個別にアップロードします。公開ジョブがSHA-256を再検証し、`CreativeVision10 vX.Y.Z` のタイトルと自動生成ノートでGitHub Releaseを作成します。手動実行は版数を指定して配布物を作成・検査する経路です。
 
-`publish-release.bat` と `publish-server.bat` の引数省略時は0.9.0になるため、**0.9.1を明示**してください。個別のクライアント生成は `publish-velopack.bat 0.9.1 --local` ですが、同じ版のサーバ生成物を先に用意する必要があります。
+[Releaseワークフロー](https://github.com/sekiya-sato/creativevision10/blob/6c087b79/.github/workflows/release.yml) · [一括作成バッチ](https://github.com/sekiya-sato/creativevision10/blob/6c087b79/publish-release.bat) · [配布物の検査スクリプト](https://github.com/sekiya-sato/creativevision10/blob/6c087b79/prepare-release-assets.ps1)
 
-詳細は [公開手順](https://github.com/sekiya-sato/creativevision10/blob/53573086/Doc/spec/公開手順.md) を参照してください。
+## 独自配布の自動更新
 
-## 独自の自動更新配布を構成する
-
-独自配布では `Update:FeedUrl` に利用者がアクセスできる配布URLを設定し、Velopackの生成物一式を公開します。
-
-```json
-{
-  "Update": {
-    "FeedUrl": "https://cvupdate.example.com/client/"
-  }
-}
-```
-
-引数なしの `publish-velopack.bat` は、公開用ZIPの生成と動作が異なります。
-
-1. `CvWpfclient/appsettings.json` の `Application.Version` をパッチ増分し、サーバの `ServerVersion` も同期します。
-2. Release／win-x64／self-containedでpublishし、Velopackパッケージを作成します。
-3. `CvWpfclient/Releases/` にインストーラ・Portable ZIP・nupkg・更新フィードを生成します。
-4. `bash ~/bin/publish.sh` を実行します。この転送スクリプトはリポジトリ外のため、配布担当者が用意します。
-
-`UpdateService` は `Update:FeedUrl` を参照します。`Update:Channel` は明示的に読み取りません。起動時または「システムアップデート」画面で更新を確認し、更新適用・再起動まで確認してください。実際の配布URL・運用手順は [導入・運用情報](導入・運用情報) に追記します。
+独自配布の更新フィードは `Update:FeedUrl` で設定します。引数なしの `publish-velopack.bat` は `versions` のパッチ版を増やし、更新用パッケージを生成してリポジトリ外の転送スクリプトを呼び出します。公開Portableのローカル作成には上記の一括バッチを使います。
 
 ![Analytics](https://sekiya-sato.goatcounter.com/count?p=%2Fcreativevision10%2Fwiki%2FCvWpfclient-%E3%83%93%E3%83%AB%E3%83%89%E3%83%BB%E9%85%8D%E5%B8%83&t=creativevision10%20installclient)

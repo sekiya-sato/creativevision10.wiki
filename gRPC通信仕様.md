@@ -1,8 +1,8 @@
 # gRPC 通信仕様
 
-確認日: **2026-10-27**。参照元: cv10 HEAD **53573086**。
+確認日 **2026-12-17**。参照元は cv10 のコミット済み HEAD **`6c087b79`**。
 
-`Creative Vision 10` では、サーバ (`CvServer`) とクライアント (`CvWpfclient`) 間の通信に gRPC over HTTP/2 を使用しています。protobuf-net.Grpc を使い、**コードファースト**でコントラクトを定義しています。
+`Creative Vision 10` では、サーバ (`CvServer`) とクライアント（`CvWpfclient`／`CvWpfpos`） 間の通信に gRPC over HTTP/2 を使用しています。protobuf-net.Grpc を使い、**コードファースト**でコントラクトを定義しています。
 
 ## コントラクトの場所
 
@@ -11,7 +11,7 @@
 | ファイル | 内容 |
 |---|---|
 | CodeShare/ICoreService.cs | CvMsg、StreamMsg、CvFlag、CvMsgErrorCode、ICoreService |
-| CodeShare/ILogin.cs | ログイン・トークン関連契約 |
+| CodeShare/ILogin.cs | ログイン・トークン・認証モード照会の契約 |
 | CodeShare/ISchedulerService.cs | 自動実行の管理契約 |
 | CodeShare/IWeather.cs / IPostalAddress.cs | 天気・住所検索の契約 |
 | CodeShare/PrintOperation.cs | PDF印刷要求・結果 |
@@ -65,7 +65,7 @@ gRPC では型を厳密に定義する必要がありますが、業務画面が
 ```csharp
 // 送信例
 var msg = new CvMsg {
-    Flag = CvFlag.Msg201_Op_Execute,
+    Flag = CvFlag.Msg111_Op_Execute,
     DataType = typeof(FooDto),
     DataMsg = Common.SerializeObject(dto)
 };
@@ -103,13 +103,15 @@ public sealed record class StreamMsg {
 | `Msg002_GetVersion` | サーバのバージョン情報を取得 |
 | `Msg003_GetEnv` | サーバの環境情報を取得 |
 | `Msg101_Op_Query` | DB データの取得 |
-| `Msg201_Op_Execute` | DB データの更新・削除・挿入 |
+| `Msg111_Op_Execute` | DB データの更新・削除・挿入 |
+| `Msg043_SwitchDb` | DB切替時のデータ移行 |
+| `Msg068_CorporateAnalysis` | 全社分析の照会 |
 | `Msg091_AiQueryChat` | AI照会の会話・SQL生成 |
 | `Msg092_AiQueryValidate` | AI照会SQLの検査 |
 | `Msg093_OperationLog` | メニュー利用等の操作履歴 |
-| `Msg300_Op_OutData` | データ出力（DataType により処理分岐） |
+| `Msg121_Op_OutData` | データ出力（DataType により処理分岐） |
 
-名前の数字とenum値は一致するとは限りません（Msg201_Op_Execute=111、Msg300_Op_OutData=121）。既存の値とDataMemberのOrderを変更・再利用せず、実際の定義を参照してください。
+既存の列挙値と `DataMember` の `Order` を維持します。`Msg111_Op_Execute` と `Msg121_Op_OutData` は名称を整理し、列挙値はそれぞれ111と121を維持しています。[現行の契約](https://github.com/sekiya-sato/creativevision10/blob/6c087b79/CodeShare/ICoreService.cs)
 
 ## クライアントからの呼び出し
 
@@ -132,7 +134,7 @@ ICoreServiceは次の3経路を持ちます。PrintPdfAsyncの送受信型はPri
 - `IAsyncEnumerable<StreamMsg> QueryMsgStreamAsync(CvMsg request, CallContext context = default)`
 - `IAsyncEnumerable<PrintOperation> PrintPdfAsync(PrintOperation request, CallContext context = default)`
 
-通常の業務通信はAuthorizeで保護され、LoginServiceのログイン入口はAllowAnonymousです。UAT用の認証切替・復元手順は [開発運用フロー](開発運用フロー) を参照してください。0.9.1では権限プロファイルによるメニューの表示・起動制御をクライアントで行います。これはサーバ側の認可境界とは別で、Edit・Role・Scopeの全面適用を意味しません。
+通常の業務通信は `Authorize` で保護されます。ログイン入口と `ILoginService.GetAuthModeAsync` は匿名で呼び出せます。クライアントは認証モードを取得し、ログインが必要なサーバでは未ログイン・期限切れをメニュー起動前に通知します。UAT用の認証切替・復元は [開発運用フロー](開発運用フロー)、メニューの表示・起動制御は [機能実装状況](機能実装状況) を参照してください。
 
 ## 注意点
 

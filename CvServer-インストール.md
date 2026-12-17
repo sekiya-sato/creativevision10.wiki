@@ -1,19 +1,19 @@
 # CvServer インストール
 
-0.9.1のLinux x64配布物をUbuntu 24.04 LTS + nginxで配置する例です。確認日: **2026-10-27**、参照元: cv10 HEAD **53573086**。製品は一通りのテスト完了済みです。以下のドメイン・配置先は導入環境に合わせて変更してください。
+Linux x64配布物をUbuntu 24.04 LTSとnginxで配置する例です。確認日 **2026-12-17**。対象は公開版 **0.9.3** です。山括弧のプレースホルダーは導入環境の値に置き換えてください。
 
 ## 前提
 
 - Linux x64（glibc系）。公開用ZIPには.NET 10ランタイムを同梱。OS側のネイティブ依存ライブラリは別途必要
 - サーバのバイナリが `/var/cvserver` などに配置済み
-- ドメイン `cvserver.example.com` を取得済み（任意）
+- 外部公開する場合のDNS名とTLS証明書を準備済み
 
 ## 1. ビルド・設定・バイナリの配置
 
-`CvServer-0.9.1-linux-x64.zip` を専用フォルダへ展開し、`CvServer` に実行権限を付けて配置します。公開用ZIPは単一実行ファイル・印刷無効です。設定・初期ログインは [0.9.1リリース情報](リリース情報-0.9.1) を参照してください。
+[0.9.3 リリース情報](リリース情報-0.9.3) からLinux x64のZIPを取得し、専用フォルダに展開して `CvServer` に実行権限を付けます。PrintStreamなしの公開用構成では確認用一覧PDFを出力します。
 
 - appsettings.Production.jsonなどでDatabase:Providerと対応するConnectionStringsを設定します。
-- Kestrel:EndpointsはHTTP/2の http://127.0.0.1:5002 とし、以下のnginx設定と揃えます。
+- `Kestrel:Endpoints` はHTTP/2で待ち受けるよう設定し、nginxのgRPC転送先と揃えます。
 - 同梱JWT鍵は空です。32バイト以上の独自の乱数鍵をWebAuthJwt__SecretKeyまたは非公開のappsettings.Production.jsonへ設定し、発行者・対象も確認します。
 - 帳票を使用する場合はprintformとPrintServerの各パス・ライセンスを確認し、DB・出力先をサービスユーザーが更新できるようにします。
 - 初回起動でDB初期化・既存DBのmigrationが行われるため、既存DBは事前にバックアップします。
@@ -43,19 +43,19 @@ sudo ufw enable
 ```nginx
 server {
     listen 80;
-    server_name cvserver.example.com;
+    server_name <公開DNS名>;
     return 301 https://$host$request_uri;
 }
 
 server {
     listen 443 ssl http2;
-    server_name cvserver.example.com;
+    server_name <公開DNS名>;
 
     ssl_certificate     /etc/ssl/certs/cvserver.crt;
     ssl_certificate_key /etc/ssl/private/cvserver.key;
 
     location / {
-        grpc_pass grpc://127.0.0.1:5002;
+        grpc_pass grpc://<Kestrelのホストとポート>;
         grpc_set_header Host $host;
         grpc_set_header X-Real-IP $remote_addr;
     }
@@ -111,7 +111,7 @@ sudo systemctl status cvserver
 sudo journalctl -u cvserver -f
 
 # ローカル接続確認
-curl --http2-prior-knowledge -v http://127.0.0.1:5002
+curl --http2-prior-knowledge -v "<KestrelのHTTP待受URL>"
 ```
 
 ルートURLの応答確認と、ログイン・業務gRPCの確認は別です。クライアントのConnectionStrings:Urlを公開HTTPS URLに合わせ、ログインと代表操作を確認してください。上記のgrpc_passだけの例では画像・PDFのHTTP取得経路は別途設定が必要です。
