@@ -1,8 +1,10 @@
 # gRPC 通信仕様
 
-確認日 **2026-12-17**。参照元は cv10 のコミット済み HEAD **`6c087b79`**。
+確認日 **2026-12-25**。参照元は cv10 のコミット済み HEAD **`fed37fd4`**。
 
 `Creative Vision 10` では、サーバ (`CvServer`) とクライアント（`CvWpfclient`／`CvWpfpos`） 間の通信に gRPC over HTTP/2 を使用しています。protobuf-net.Grpc を使い、**コードファースト**でコントラクトを定義しています。
+
+ブラウザ版HHT（`CvHhtWasm`）は `/hht/` 配下の `HhtTerminalService` にgRPC-Webで接続します。画面と通信を同じ経路に転送する設定は [CvServer インストール](CvServer-インストール) を参照してください。[サーバ側の経路定義](https://github.com/sekiya-sato/creativevision10/blob/v1.0.0/CvServer/HhtTerminalEndpoints.cs)
 
 ## コントラクトの場所
 
@@ -111,7 +113,7 @@ public sealed record class StreamMsg {
 | `Msg093_OperationLog` | メニュー利用等の操作履歴 |
 | `Msg121_Op_OutData` | データ出力（DataType により処理分岐） |
 
-既存の列挙値と `DataMember` の `Order` を維持します。`Msg111_Op_Execute` と `Msg121_Op_OutData` は名称を整理し、列挙値はそれぞれ111と121を維持しています。[現行の契約](https://github.com/sekiya-sato/creativevision10/blob/6c087b79/CodeShare/ICoreService.cs)
+既存の列挙値と `DataMember` の `Order` を維持します。`Msg111_Op_Execute` と `Msg121_Op_OutData` は名称を整理し、列挙値はそれぞれ111と121を維持しています。[現行の契約](https://github.com/sekiya-sato/creativevision10/blob/v1.0.0/CodeShare/ICoreService.cs)
 
 ## クライアントからの呼び出し
 

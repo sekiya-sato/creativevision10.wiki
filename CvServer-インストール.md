@@ -1,6 +1,6 @@
 # CvServer インストール
 
-Linux x64配布物をUbuntu 24.04 LTSとnginxで配置する例です。確認日 **2026-12-17**。対象は公開版 **0.9.3** です。山括弧のプレースホルダーは導入環境の値に置き換えてください。
+Linux x64配布物をUbuntu 24.04 LTSとnginxで配置する例です。確認日 **2026-12-25**。対象は公開版 **1.0.0** です。山括弧のプレースホルダーは導入環境の値に置き換えてください。
 
 ## 前提
 
@@ -10,7 +10,7 @@ Linux x64配布物をUbuntu 24.04 LTSとnginxで配置する例です。確認�
 
 ## 1. ビルド・設定・バイナリの配置
 
-[0.9.3 リリース情報](リリース情報-0.9.3) からLinux x64のZIPを取得し、専用フォルダに展開して `CvServer` に実行権限を付けます。PrintStreamなしの公開用構成では確認用一覧PDFを出力します。
+[1.0.0 リリース情報](リリース情報-1.0.0) からLinux x64のZIPを取得し、専用フォルダに展開して `CvServer` に実行権限を付けます。PrintStreamなしの公開用構成では確認用一覧PDFを出力します。
 
 - appsettings.Production.jsonなどでDatabase:Providerと対応するConnectionStringsを設定します。
 - `Kestrel:Endpoints` はHTTP/2で待ち受けるよう設定し、nginxのgRPC転送先と揃えます。
@@ -70,6 +70,28 @@ sudo nginx -t
 sudo systemctl restart nginx
 ```
 
+### ブラウザ版HHTを使う場合
+
+配布時のKestrelは平文HTTP/2専用です。ブラウザから接続するには、証明書を設定してKestrelで直接HTTPSを受けるか、上記のnginxでHTTPSを終端します。カメラには端末が信頼する証明書が必要です。
+
+同じホストのnginxを使う場合は、既存のgRPC用設定を残し、`appsettings.json` の `Kestrel:Endpoints` に次の項目を追加します。
+
+```json
+"Hht": { "Url": "http://localhost:5003", "Protocols": "Http1" }
+```
+
+HTTPS用の `server` ブロックに次の経路を追加します。画面とgRPC-Webの両方で `/hht/` を維持します。
+
+```nginx
+location /hht/ {
+    proxy_pass http://localhost:5003;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+}
+```
+
+展開先の `wwwroot/hht/index.html` を確認し、設定変更後に `nginx -t` と再読み込みを行います。CvServer起動後に `https://<公開DNS名>/hht/` でログインを確認してください。[HHTの送信と伝票変換](導入・運用情報)
+
 ## 4. systemd サービスの登録
 
 `/etc/systemd/system/cvserver.service` を作成します。
@@ -114,7 +136,7 @@ sudo journalctl -u cvserver -f
 curl --http2-prior-knowledge -v "<KestrelのHTTP待受URL>"
 ```
 
-ルートURLの応答確認と、ログイン・業務gRPCの確認は別です。クライアントのConnectionStrings:Urlを公開HTTPS URLに合わせ、ログインと代表操作を確認してください。上記のgrpc_passだけの例では画像・PDFのHTTP取得経路は別途設定が必要です。
+ルートURLの応答確認と、ログイン・業務gRPCの確認は別です。クライアントのConnectionStrings:Urlを公開HTTPS URLに合わせ、ログインと代表操作を確認してください。画像・PDFのHTTP取得経路は別途設定してください。
 
 ## 6. 簡易起動（開発・検証用）
 
